@@ -127,6 +127,12 @@
 .home-lists a:hover { background: var(--accent-soft); }
 .home-lists span { flex: 1; }
 .home-lists small { color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
+/* 見出し（立法資料）の下に字下げして並べる区画（議事録・文書類・理由書） */
+.home-lists .home-lists-head { display: block; padding: 8px 4px 2px; color: var(--ink); font-weight: 600; font-size: 0.875rem; }
+.home-lists ul ul { padding-left: 1.25em; }
+.home-lists ul ul li + li { border-top: 1px dashed var(--border); }
+.options .src-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.options .src-group-head { color: var(--muted); font-size: 0.8125rem; }
 /* 検索の対象（議事録・書籍・参照立法例）のチェックと、分野（議事録・書籍だけに効く）の選択 */
 .options label small { color: var(--muted); font-size: 0.75rem; }
 .options select:disabled { color: var(--muted); background: #f3f4f6; cursor: not-allowed; }
@@ -252,11 +258,11 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .m-list ul.names li { width: 8em; text-align-last: justify; }
 
 /* ── 書籍（book/）の本文 ── */
-.book .b-head { margin: 28px 0 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.05em; line-height: 1.6; scroll-margin-top: 48px; }
-.book .b-head:first-child { margin-top: 0; }
-.book h2.b-head { font-size: 1.25rem; }
-.book h3.b-head { font-size: 1.125rem; }
-.book h4.b-head, .book h5.b-head, .book h6.b-head { font-size: 1rem; }
+.book .b-head, .minutes .b-head { margin: 28px 0 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.05em; line-height: 1.6; scroll-margin-top: 48px; }
+.book .b-head:first-child, .minutes .b-head:first-child { margin-top: 0; }
+.book h2.b-head, .minutes h2.b-head { font-size: 1.25rem; }
+.book h3.b-head, .minutes h3.b-head { font-size: 1.125rem; }
+.book h4.b-head, .book h5.b-head, .book h6.b-head, .minutes h4.b-head, .minutes h5.b-head, .minutes h6.b-head { font-size: 1rem; }   /* 文書類 (minutes.xsl) の区画の見出しも同じ */
 /* 訳されていない見出し（空の head）：番号だけを補って灰色で */
 .book .b-head.b-missing { color: #9ca3af; font-weight: 400; }
 .book .entry p + p { margin-top: 0.5em; }
@@ -565,7 +571,7 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .lin-amend blockquote { margin-top: 4px; }
 .lin-mat { padding: 0; margin-bottom: 10px; border-left: 4px solid #9ca3af; }
 .lin-mat-minutes { border-left-color: #0d9488; }
-.lin-mat-book { border-left-color: #d97706; }.lin-mat > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 16px; cursor: pointer; font-size: 0.875rem; }
+.lin-mat-book, .lin-mat-motives { border-left-color: #d97706; }.lin-mat > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 16px; cursor: pointer; font-size: 0.875rem; }
 .lin-mat > summary small { color: var(--muted); }
 /* 参照のリンク（条文の下の注・資料の中）と、「参照」の区切りの法律ごとのカード（開くと lineage.js が参照立法例の頁から条文を読み込む） */
 .ref-link { color: var(--accent); text-decoration: none; }
