@@ -127,6 +127,12 @@
 .home-lists a:hover { background: var(--accent-soft); }
 .home-lists span { flex: 1; }
 .home-lists small { color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
+/* 見出し（立法資料）の下に字下げして並べる区画（議事録・文書類・理由書） */
+.home-lists .home-lists-head { display: block; padding: 8px 4px 2px; color: var(--ink); font-weight: 600; font-size: 0.875rem; }
+.home-lists ul ul { padding-left: 1.25em; }
+.home-lists ul ul li + li { border-top: 1px dashed var(--border); }
+.options .src-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.options .src-group-head { color: var(--muted); font-size: 0.8125rem; }
 /* 検索の対象（議事録・書籍・参照立法例）のチェックと、分野（議事録・書籍だけに効く）の選択 */
 .options label small { color: var(--muted); font-size: 0.75rem; }
 .options select:disabled { color: var(--muted); background: #f3f4f6; cursor: not-allowed; }
@@ -252,17 +258,29 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .m-list ul.names li { width: 8em; text-align-last: justify; }
 
 /* ── 書籍（book/）の本文 ── */
-.book .b-head { margin: 28px 0 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.05em; line-height: 1.6; scroll-margin-top: 48px; }
-.book .b-head:first-child { margin-top: 0; }
-.book h2.b-head { font-size: 1.25rem; }
-.book h3.b-head { font-size: 1.125rem; }
-.book h4.b-head, .book h5.b-head, .book h6.b-head { font-size: 1rem; }
+.book .b-head, .minutes .b-head { margin: 28px 0 12px; font-weight: 700; color: var(--ink); letter-spacing: 0.05em; line-height: 1.6; scroll-margin-top: 48px; }
+.book .b-head:first-child, .minutes .b-head:first-child { margin-top: 0; }
+.book h2.b-head, .minutes h2.b-head { font-size: 1.25rem; }
+.book h3.b-head, .minutes h3.b-head { font-size: 1.125rem; }
+.book h4.b-head, .book h5.b-head, .book h6.b-head, .minutes h4.b-head, .minutes h5.b-head, .minutes h6.b-head { font-size: 1rem; }   /* 文書類 (minutes.xsl) の区画の見出しも同じ */
 /* 訳されていない見出し（空の head）：番号だけを補って灰色で */
 .book .b-head.b-missing { color: #9ca3af; font-weight: 400; }
 .book .entry p + p { margin-top: 0.5em; }
 /* 民事慣例類集などの項目の末尾の地名（本文の s の後ろの placeName）：本文から少し離す */
 .book .tei-placeName { margin-left: 1em; }
 .book .tei-placeName + .tei-s { margin-left: 0.5em; }
+/* 頭注（note place="top"。原本の上の欄外の注。横組みの頁では左）：カードの枠の外の左に、その文の行の高さに小さく出す。
+   頭注のある頁は、カードと見出しを左に寄せずに空けておく。カードの content-visibility は枠の外を描かないので、頭注のある頁では使わない。
+   狭い画面では、文の中に小さな札として出す */
+.book:has(.headnotes) > .entry, .book:has(.headnotes) > .b-head { margin-left: 10em; }
+.book:has(.headnotes) > .entry { content-visibility: visible; position: relative; }
+.headnotes { position: absolute; right: calc(100% + 0.75em); width: 9em; display: flex; flex-direction: column; gap: 3px; text-align: right; text-indent: 0; font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
+.headnote { padding-right: 0.5em; border-right: 2px solid var(--border); }
+@media (max-width: 640px) {
+  .book:has(.headnotes) > .entry, .book:has(.headnotes) > .b-head { margin-left: 0; }
+  .headnotes { position: static; display: inline; }
+  .headnote { display: inline-block; margin: 0 0.3em; padding: 0 0.4em; border: 1px solid var(--border); border-radius: 3px; }
+}
 .book .entry { overflow-wrap: anywhere; }
 /* 書籍は 1 巻を 1 頁にしている（数 MB になる巻もある）ので、画面の外のカード・行は描くのを後回しにする。
    描いた後は大きさを覚える（auto）。中身は HTML にあるので、ページ内検索・頁の途中へのリンク・印刷はそのまま使える */
@@ -273,6 +291,10 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .b-trailer { margin-top: 8px; text-align: center; color: var(--muted); }
 .b-fw { font-size: 0.8125rem; color: #9ca3af; }
 .b-figure { font-size: 0.875rem; color: var(--muted); }
+/* 書籍の画像（figure の graphic。附録の書式など） */
+.b-figure-img { margin: 12px 0; }
+.b-figure-img img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); }
+.b-figure-img figcaption { margin-top: 4px; font-size: 0.875rem; color: var(--muted); }
 /* 書籍の表（民法対照の条の対照など）。2 列を同じ幅にする */
 .b-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.9375rem; }
 .b-table th, .b-table td { padding: 4px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
@@ -301,6 +323,15 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .toc-list .d4 { padding-left: 6em; }
 .toc-list .current { font-weight: 700; }
 .toc-list .missing a { color: #9ca3af; }
+/* 一覧の目次（書籍・理由書）：見出しの深さで入れ子にし、子のある見出しは ▸ で開く */
+.toc-tree .toc-tree { padding-left: 1.5em; }
+.toc-tree li.leaf { padding-left: 1.5em; }
+.toc-tree summary, .doc-toc .toc-tree summary { display: block; padding: 0; font-weight: inherit; cursor: pointer; list-style: none; }
+.toc-tree summary::-webkit-details-marker { display: none; }
+/* 開閉の印は押しやすいよう、行の高さいっぱいの幅 1.5em の枠にする（印の文字は小さくし、枠を大きく取る） */
+.toc-tree summary::before { content: '▶'; display: inline-block; width: 2.15em; font-size: 0.7em; line-height: 2.4; text-align: center; vertical-align: top; color: var(--accent); border-radius: 4px; }
+.toc-tree summary:hover::before { background: var(--accent-soft); }
+.toc-tree details[open] > summary::before { content: '▼'; }
 
 /* 版のある巻（book_index.json の editions）：各頁・沿革の資料の版の選択、一覧と検索結果の「ほかの版」 */
 .ed-switch, .lin-ed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 0; font-size: 0.875rem; color: var(--muted); }
@@ -565,7 +596,7 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .lin-amend blockquote { margin-top: 4px; }
 .lin-mat { padding: 0; margin-bottom: 10px; border-left: 4px solid #9ca3af; }
 .lin-mat-minutes { border-left-color: #0d9488; }
-.lin-mat-book { border-left-color: #d97706; }.lin-mat > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 16px; cursor: pointer; font-size: 0.875rem; }
+.lin-mat-book, .lin-mat-motives { border-left-color: #d97706; }.lin-mat > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 16px; cursor: pointer; font-size: 0.875rem; }
 .lin-mat > summary small { color: var(--muted); }
 /* 参照のリンク（条文の下の注・資料の中）と、「参照」の区切りの法律ごとのカード（開くと lineage.js が参照立法例の頁から条文を読み込む） */
 .ref-link { color: var(--accent); text-decoration: none; }
@@ -861,6 +892,9 @@ a.tb-n:hover { text-decoration: underline; }
 }
 
 /* ── 法律情報基盤（law-platform.jp）と同じヘッダー・フッター ── */
+/* 「本文へ移動」: ふだんは画面の外に置き、キーボードで選んだときだけ左上に出す（caseda と同じ） */
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; border-radius: 6px; z-index: 60; }
+.skip:focus { left: 8px; }
 .lp-header { background-color: #002060; }
 .lp-header-inner {
   display: flex;
