@@ -51,10 +51,11 @@ refs/                  参照立法例（旧民法などの既成法典と外国
 
 - `minutes/` … `convert_minutes_to_html.ps1` が `data/minutes/*.xml` から。一覧の階層は `data/minutes/minutes_index.json` で定める。
   `data/minutes/adapted/*.xml`（原文を現代文にしたものなど）は各回のページだけを作り、一覧・前後の回・全文検索には入れない。原文の書誌情報の「関連」（TEI の `relatedItem`）からだけ辿れる。
-- `motives/` … `convert_book_to_html.ps1 -Motives` が `data/motives/*.xml` から。一覧の階層（分野・書物・巻の表示名と順序）と、並べて読む組（`parallels`）は `data/motives/motives_index.json` で定める。
+- `motives/` … `convert_book_to_html.ps1 -Motives` が `data/motives/*.xml` から。一覧の階層（分野・書物・巻の表示名と順序）と、並べて読む組（`parallels`）は `data/motives/motives_index.json` で定める。`exclude` に並べたファイル（ロエスレル氏起稿商法草案の 11 冊本 `123a0032_18840101_commentar(ja-old).xml` など）は公開しない。どの書物にも入れず `exclude` にもないファイルは、一覧の「その他の資料」に出る。
 - `book/` … `convert_book_to_html.ps1` が `data/book/*.xml` から（作りは motives/ と同じ）。一覧の階層は `data/book/book_index.json` で定める。
   理由書・書籍の書物の `law`（法令 ID）は、参照（cRef）を参照立法例のどの法令に引くか（`data/ref/index.json` の `cref_in`）に使う。ファイル名からは決めない。
   並べる組は、条などのまとまりの `corresp` が同じものを手がかりに行を揃える。
+  組の言語（`left_lang`・`right_lang`）を書くと、条文の沿革の資料では、組の原文と和訳の同じまとまりを 1 枚にまとめ、言語の選択で切り替える（日本語を先に出す）。
 - `doc/` … `convert_doc_to_html.ps1` が `data/doc/*.xml` から（議事録と同じ `convert_minutes_to_html.ps1` に区画の名前などを渡す）。一覧の階層は `data/doc/doc_index.json` で定める。
   見出しの区画（`div type="chapter"` など）で階層にした文書は、区画を見出し（h2〜h6）にし、その中の `div` をカードにする（書き方は `arthis/README.md` の「文書類の区画と条の引用」）。
 - `refs/` … `convert_refs_to_html.ps1` が `data/ref/`（外国法）・`data/ref_jp/`（日本の法令）から。一覧と版は `data/ref/index.json` で定める。
