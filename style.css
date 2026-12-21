@@ -671,6 +671,15 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .ref-versions .ref-ext { font-size: 0.875rem; color: var(--muted); }
 .ref-versions .ref-version-books { margin-left: 6px; font-size: 0.8125rem; color: var(--muted); }
 .ref-versions .ref-version-books a { margin-left: 0.3em; }
+/* 参照立法例の対訳の頁（refs/<訳の版>_pair.html）：条ごとの行に代表の版と訳を左右に（交互にも）並べる。行の間に薄い線 */
+.ref-pair.law-text { max-width: none; }
+.ref-pair .pair-legend { margin: -8px 0 4px; background: var(--card-bg); }
+.ref-pair .pair-row:not(.pair-legend) { padding: 6px 0; }
+.ref-pair .pair-row:not(.pair-legend):not(.pair-headrow) + .pair-row { border-top: 1px dashed var(--border); }
+.ref-pair .pair-cell > .Article { margin: 0; }
+/* 法典の対訳は 2,000 行を超えるので、画面の外の行は描くのを後回しにする（書籍の .book と同じ） */
+.ref-pair > .pair-row:not(.pair-legend) { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+.ref-related .ref-related-pair { margin-left: 4px; font-size: 0.8125rem; }
 /* ボワソナード草案の他の版の対応する条（refs.xsl の ed-link） */
 .law-text .ed-links { padding-left: 1em; color: var(--muted); font-size: 0.8125rem; }
 .law-text .ed-links a { color: var(--accent); text-decoration: none; margin-right: 0.5em; }
