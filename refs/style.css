@@ -270,14 +270,12 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .book .tei-placeName { margin-left: 1em; }
 .book .tei-placeName + .tei-s { margin-left: 0.5em; }
 /* 頭注（note place="top"。原本の上の欄外の注。横組みの頁では左）：カードの枠の外の左に、その文の行の高さに小さく出す。
-   頭注のある頁は、カードと見出しを左に寄せずに空けておく。カードの content-visibility は枠の外を描かないので、頭注のある頁では使わない。
-   狭い画面では、文の中に小さな札として出す */
-.book:has(.headnotes) > .entry, .book:has(.headnotes) > .b-head { margin-left: 10em; }
+   本文の幅はほかの頁と同じにし、頭注は本文の列（max-w-3xl）の外の余白に出す。カードの content-visibility は枠の外を描かないので、頭注のある頁では使わない。
+   余白が頭注の幅（約 120px）に足りない画面（1023px 以下）では、文の中に小さな札として出す */
 .book:has(.headnotes) > .entry { content-visibility: visible; position: relative; }
 .headnotes { position: absolute; right: calc(100% + 0.75em); width: 9em; display: flex; flex-direction: column; gap: 3px; text-align: right; text-indent: 0; font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
 .headnote { padding-right: 0.5em; border-right: 2px solid var(--border); }
-@media (max-width: 640px) {
-  .book:has(.headnotes) > .entry, .book:has(.headnotes) > .b-head { margin-left: 0; }
+@media (max-width: 1023px) {
   .headnotes { position: static; display: inline; }
   .headnote { display: inline-block; margin: 0 0.3em; padding: 0 0.4em; border: 1px solid var(--border); border-radius: 3px; }
 }
@@ -313,8 +311,6 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .b-doctitle { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.1em; }
 
 /* 目次（書籍の一覧・各頁の「この巻の目次」「この頁の見出し」）。d0～d4 は見出しの深さ */
-.vol-title { margin: 14px 0 4px; font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
-.vol-title:first-child { margin-top: 0; }
 .toc-list { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.7; }
 .toc-list li { padding: 2px 0; }
 .toc-list .d1 { padding-left: 1.5em; }
@@ -323,17 +319,16 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .toc-list .d4 { padding-left: 6em; }
 .toc-list .current { font-weight: 700; }
 .toc-list .missing a { color: #9ca3af; }
-/* 一覧の目次（書籍・理由書）：見出しの深さで入れ子にし、子のある見出しは ▸ で開く */
-.toc-tree .toc-tree { padding-left: 1.5em; }
-.toc-tree li.leaf { padding-left: 1.5em; }
-.toc-tree summary, .doc-toc .toc-tree summary { display: block; padding: 0; font-weight: inherit; cursor: pointer; list-style: none; }
-.toc-tree summary::-webkit-details-marker { display: none; }
-/* 開閉の印は押しやすいよう、行の高さいっぱいの幅 1.5em の枠にする（印の文字は小さくし、枠を大きく取る） */
-.toc-tree summary::before { content: '▶'; display: inline-block; width: 2.15em; font-size: 0.7em; line-height: 2.4; text-align: center; vertical-align: top; color: var(--accent); border-radius: 4px; }
-.toc-tree summary:hover::before { background: var(--accent-soft); }
-.toc-tree details[open] > summary::before { content: '▼'; }
+/* 書籍・理由書の一覧：巻ごとに 1 行。表示名が巻の頁へのリンク（2 冊以上の書物は「書物の表示名 巻の呼び名」）。対訳の組の和訳は原文の行の下に */
+.book-list { margin: 0; padding: 0; list-style: none; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; }
+.book-list > li { margin: 0; padding: 8px 14px; border-top: 1px solid var(--border); line-height: 1.6; }   /* .series の下の空きは付けない */
+.book-list > li:first-child { border-top: none; }
+.book-list a { color: var(--accent); text-decoration: none; }
+.book-list a:hover { text-decoration: underline; }
+.book-list .book-name { font-weight: 700; }
+.book-pair { margin: 2px 0 0 1.5em; font-size: 0.875rem; color: var(--muted); scroll-margin-top: 16px; }   /* 対訳の組の和訳の巻と対訳の頁（原文の行の下） */
 
-/* 版のある巻（book_index.json の editions）：各頁・沿革の資料の版の選択、一覧と検索結果の「ほかの版」 */
+/* 版のある巻（book_index.json の editions）：各頁・沿革の資料の版の選択、検索結果の「ほかの版」 */
 .ed-switch, .lin-ed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 0; font-size: 0.875rem; color: var(--muted); }
 .ed-select { margin-left: 6px; padding: 2px 6px; font: inherit; color: var(--ink); background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; }
 .ed-note { color: #b45309; }
@@ -342,9 +337,13 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .ed-others a:hover { text-decoration: underline; }
 
 /* ── 対訳・版の比較（book/*_pair_NN.html）：1 行 = 左右 2 つの欄。data-layout="alt" と狭い画面では交互（縦に並べる） ── */
-.pair-link { color: var(--accent); text-decoration: none; white-space: nowrap; }
+/* 対訳の組の巻と並べた頁の表示の切り替え（対訳表示・原文のみ表示・和訳のみ表示）。今の頁は塗りつぶしてリンクにしない */
+.pair-views { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; font-size: 0.875rem; }
+.pair-views a, .pair-views .current { padding: 2px 10px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; }
+.pair-views a { color: var(--accent); background: var(--card-bg); }
+.pair-views a:hover { background: var(--accent-soft); }
+.pair-views .current { color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 700; }.pair-link { color: var(--accent); text-decoration: none; white-space: nowrap; }
 .pair-link:hover { text-decoration: underline; }
-.pair-title { color: var(--accent); }
 .pair-tools { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.875rem; color: var(--muted); }
 .pair-tools button {
   font: inherit;
@@ -630,6 +629,13 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .ref-related a:hover { text-decoration: underline; }
 .ref-related-item { display: inline-block; margin-right: 1.2em; }
 .ref-related-item small { margin-left: 0.3em; color: var(--muted); }
+/* 本文のない版の頁（題名と原本などへのリンクだけ） */
+.ref-notext { margin: 16px 0; padding: 12px 16px; border: 1px dashed var(--border); border-radius: 6px; color: var(--muted); font-size: 0.9375rem; }
+/* いくつかの法令をまとめた訳書 (仏蘭西法律書 憲法など) の法令ごとのまとまり (refs.xsl の div.ref-act)・前文などの段落 */
+.ref-text .ref-act + .ref-act { margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--border); }
+.ref-text .ref-act-head { margin: 0 0 0.6em; font-weight: 700; font-size: 1.0625rem; }
+.ref-text .ref-act-label { margin: 0.6em 0; font-weight: 700; }
+.ref-text .ref-p { margin: 0.5em 0; text-indent: 1em; }
 /* 参照立法例の一覧: 国の目次と、法令ごとに法令名の下に版を縦に並べた表 */
 .ref-countries { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; }
 .ref-countries a { padding: 2px 10px; border: 1px solid var(--border); border-radius: 9999px; background: var(--card-bg); color: var(--accent); font-size: 0.875rem; text-decoration: none; }
@@ -637,11 +643,18 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .ref-sub-title { margin: 14px 0 6px; font-size: 1rem; font-weight: 700; color: var(--muted); }
 .group-title + .ref-sub-title { margin-top: 0; }
 .ref-laws { margin: 0; padding: 0; list-style: none; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; }
-.ref-laws > li { padding: 8px 14px; border-top: 1px solid var(--border); line-height: 1.6; }
+/* 1 法令 1 行で、年・法令名（当時の呼び名）・本文の 3 欄。狭い画面では本文を年の右の欄に下ろす */
+.ref-laws > li { display: grid; grid-template-columns: 2.6em 11em minmax(0, 1fr); column-gap: 14px; padding: 8px 14px; border-top: 1px solid var(--border); line-height: 1.6; }
 .ref-laws > li:first-child { border-top: none; }
-.ref-laws .ref-law-name { font-size: 1.0625rem; font-weight: 700; color: var(--ink); }
+.ref-laws .ref-law-year { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; line-height: 1.8; }
+.ref-laws .ref-law-name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 .ref-versions .badge { margin-left: 6px; }
-.ref-versions { margin: 2px 0 0; padding-left: 1.4em; list-style: disc; font-size: 0.9375rem; }
+.ref-versions { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.ref-versions > li + li { margin-top: 2px; }
+@media (max-width: 640px) {
+  .ref-laws > li { grid-template-columns: 2.6em minmax(0, 1fr); }
+  .ref-laws .ref-versions { grid-column: 2; }
+}
 .ref-versions .ref-version-src { margin-left: 6px; font-size: 0.875rem; }
 .ref-versions .ref-version-label { margin-left: 6px; color: var(--muted); font-size: 0.8125rem; }
 .law-text .SupplNote, .law-text .NoteStruct { margin: 0.3em 0 0.3em 1em; color: var(--muted); font-size: 0.875rem; }
@@ -651,6 +664,11 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .law-text .app-errata { color: var(--muted); font-size: 0.8125rem; }
 .law-text .app-errata a { color: var(--accent); text-decoration: none; }
 /* 参照立法例の注釈書・理由書（data/ref/book）: 一覧の版の後ろと、版の頁の上に巻へのリンク。条の下の「注釈:」は他の版と同じ見た目（.ed-links） */
+/* 参照立法例の一覧：本文の行の下の訳・注釈（「和訳：…」「注釈：第1巻・…」）と、本文のない版（題名と原本などへのリンク） */
+.ref-versions .ref-sub { font-size: 0.875rem; color: var(--muted); }
+/* 本文の行と、その下の訳・注釈の行の間に軽い仕切り（最初の 1 行の上にだけ） */
+.ref-versions .ref-sub:first-of-type { margin-top: 3px; padding-top: 3px; border-top: 1px dashed var(--border); }
+.ref-versions .ref-ext { font-size: 0.875rem; color: var(--muted); }
 .ref-versions .ref-version-books { margin-left: 6px; font-size: 0.8125rem; color: var(--muted); }
 .ref-versions .ref-version-books a { margin-left: 0.3em; }
 /* ボワソナード草案の他の版の対応する条（refs.xsl の ed-link） */
