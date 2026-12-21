@@ -630,6 +630,7 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .ref-related-item { display: inline-block; margin-right: 1.2em; }
 .ref-related-item small { margin-left: 0.3em; color: var(--muted); }
 /* 本文のない版の頁（題名と原本などへのリンクだけ） */
+.ref-sampling { margin: 0 0 12px; color: var(--muted); font-size: 0.875rem; }
 .ref-notext { margin: 16px 0; padding: 12px 16px; border: 1px dashed var(--border); border-radius: 6px; color: var(--muted); font-size: 0.9375rem; }
 /* いくつかの法令をまとめた訳書 (仏蘭西法律書 憲法など) の法令ごとのまとまり (refs.xsl の div.ref-act)・前文などの段落 */
 .ref-text .ref-act + .ref-act { margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--border); }
@@ -679,7 +680,11 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .ref-pair .pair-cell > .Article { margin: 0; }
 /* 法典の対訳は 2,000 行を超えるので、画面の外の行は描くのを後回しにする（書籍の .book と同じ） */
 .ref-pair > .pair-row:not(.pair-legend) { content-visibility: auto; contain-intrinsic-size: auto 120px; }
-.ref-related .ref-related-pair { margin-left: 4px; font-size: 0.8125rem; }
+.ref-related-pair { margin-left: 4px; font-size: 0.8125rem; }
+/* 参照立法例の版の頁の書誌情報：同じ法令のほかの本文（訳の元・訳・ほかの本文）の行も入れるので、見出しの欄を広く。本文は 1 行に 1 つ */
+.ref-meta dt { width: 5em; }
+.ref-meta .ref-related-item { display: block; }
+.ref-meta .ref-related-item small { margin-left: 0.3em; color: var(--muted); }
 /* ボワソナード草案の他の版の対応する条（refs.xsl の ed-link） */
 .law-text .ed-links { padding-left: 1em; color: var(--muted); font-size: 0.8125rem; }
 .law-text .ed-links a { color: var(--accent); text-decoration: none; margin-right: 0.5em; }
