@@ -280,6 +280,9 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
   .headnote { display: inline-block; margin: 0 0.3em; padding: 0 0.4em; border: 1px solid var(--border); border-radius: 3px; }
 }
 .book .entry { overflow-wrap: anywhere; }
+/* 底本と別の本の異同（book.xsl の tei:app、site_common.ps1 の App-Html）。本文は底本の文字で、別の本の文字は title。底本にない文字の位置は「‸」 */
+.app-lem { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+.app-none::after { content: "‸"; color: var(--muted); }
 /* 書籍は 1 巻を 1 頁にしている（数 MB になる巻もある）ので、画面の外のカード・行は描くのを後回しにする。
    描いた後は大きさを覚える（auto）。中身は HTML にあるので、ページ内検索・頁の途中へのリンク・印刷はそのまま使える */
 .book > .entry, .book > .pair-row, .book > .pp { content-visibility: auto; contain-intrinsic-size: auto 320px; }

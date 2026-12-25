@@ -63,7 +63,7 @@ history/               立法沿革（縦軸。法令の公布・施行・改正
 
 - `minutes/` … `convert_minutes_to_html.ps1` が `data/minutes/*.xml` から。一覧の階層は `data/minutes/minutes_index.json` で定める。
   `data/minutes/adapted/*.xml`（原文を現代文にしたものなど）は各回のページだけを作り、一覧・前後の回・全文検索には入れない。原文の書誌情報の「関連」（TEI の `relatedItem`）からだけ辿れる。
-- `motives/` … `convert_book_to_html.ps1 -Motives` が `data/motives/*.xml` から。一覧の階層（分野・書物・巻の表示名と順序）と、並べて読む組（`parallels`）は `data/motives/motives_index.json` で定める。`exclude` に並べたファイル（ロエスレル氏起稿商法草案の 11 冊本 `123a0032_18840101_commentar(ja-old).xml` など）は公開しない。どの書物にも入れず `exclude` にもないファイルは、一覧の「その他の資料」に出る。
+- `motives/` … `convert_book_to_html.ps1 -Motives` が `data/motives/*.xml` から。一覧の階層（分野・書物・巻の表示名と順序）と、並べて読む組（`parallels`）は `data/motives/motives_index.json` で定める。`exclude` に並べたファイル（ロエスレル氏起稿商法草案の 11 冊本 `123a0032_18840101_commentar_ja-old.xml` など）は公開しない。どの書物にも入れず `exclude` にもないファイルは、一覧の「その他の資料」に出る。
 - `book/` … `convert_book_to_html.ps1` が `data/book/*.xml` から（作りは motives/ と同じ）。一覧の階層は `data/book/book_index.json` で定める。
   理由書・書籍の書物の `law`（法令 ID）は、参照（cRef）を参照立法例のどの法令に引くか（`data/ref/index.json` の `cref_in`）に使う。ファイル名からは決めない。
   `cref_in` はその法律の編纂資料での呼び方（明治民法の資料の `jp:商法` は旧商法）なので、法律の公布・施行の後の書籍（民法要義・民法講義・民法原理）には `law` を書かない

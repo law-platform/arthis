@@ -111,11 +111,11 @@
 .home-card-title a { color: inherit; text-decoration: none; }
 .home-card-title a:hover { color: var(--accent); }
 /* 条文の沿革: 分野ごとに法律の沿革へのリンク */
-.home-laws { margin: 0; }
-.home-laws > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 8px 0; border-top: 1px dashed var(--border); }
-.home-laws dt { flex: none; width: 6em; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
-.home-laws dd { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
+.home-laws { margin: 0; padding: 0; list-style: none; }
+.home-laws > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 8px 0; border-top: 1px dashed var(--border); }
 .home-laws-set { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 20px; }   /* 分野の中の組 (旧民法の公布日ごと) は 1 行ずつ */
+.home-laws-extra { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8125rem; color: var(--muted); }   /* 立法沿革のない起草過程 (乙号議案・目次) */
+.home-laws .home-laws-extra a { font-weight: 400; }
 .home-laws a { color: var(--accent); font-weight: 500; text-decoration: none; }
 .home-laws a:hover { text-decoration: underline; }
 /* 本文の検索: カードの下端の「資料の一覧」。各区画の一覧へのリンクを件数と縦に並べる */
@@ -280,6 +280,9 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
   .headnote { display: inline-block; margin: 0 0.3em; padding: 0 0.4em; border: 1px solid var(--border); border-radius: 3px; }
 }
 .book .entry { overflow-wrap: anywhere; }
+/* 底本と別の本の異同（book.xsl の tei:app、site_common.ps1 の App-Html）。本文は底本の文字で、別の本の文字は title。底本にない文字の位置は「‸」 */
+.app-lem { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+.app-none::after { content: "‸"; color: var(--muted); }
 /* 書籍は 1 巻を 1 頁にしている（数 MB になる巻もある）ので、画面の外のカード・行は描くのを後回しにする。
    描いた後は大きさを覚える（auto）。中身は HTML にあるので、ページ内検索・頁の途中へのリンク・印刷はそのまま使える */
 .book > .entry, .book > .pair-row, .book > .pp { content-visibility: auto; contain-intrinsic-size: auto 320px; }
@@ -977,3 +980,47 @@ a.tb-n:hover { text-decoration: underline; }
 .lp-footer a { color: #485fc7; text-decoration: none; }
 .lp-footer a:hover { color: #363636; }
 .lp-footer img { display: inline; height: auto; max-width: 100%; vertical-align: baseline; }
+
+/* ── 立法沿革（history/）：法令の公布・施行・改正・廃止。各時点を起こした法令の起草過程（lineage/）へつなぐ ── */
+/* 年表 */
+.hist-tl { list-style: none; margin: 0 0 24px; padding: 0 0 0 28px; position: relative; }
+.hist-tl::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: #c7d2fe; }
+.hist-tl li { position: relative; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-bg); }
+.hist-tl li::before { content: ""; position: absolute; left: -25px; top: 16px; width: 14px; height: 14px; border-radius: 50%; background: #3730a3; border: 2px solid #fff; box-shadow: 0 0 0 2px #3730a3; }
+.hist-tl li.hist-end::before { background: #dc2626; box-shadow: 0 0 0 2px #dc2626; }
+.hist-date { font-weight: 700; }
+.hist-ev { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 9999px; background: var(--accent-soft); color: #1e40af; font-size: 0.8125rem; }
+.hist-by { margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
+.hist-by a, .hist-links a { color: var(--accent); text-decoration: none; }
+.hist-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: 0.875rem; }
+.hist-links a.hist-go { font-weight: 700; }
+/* フロー: 行は条、列は時点。有効は実線の枠、無効（公布だけ・未施行）は点線の枠、改正は青、廃止は赤（起草過程のフローの変更・削除と同じ色） */
+.hist-flow { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card-bg); font-size: 0.8125rem; }
+.hist-flow thead th { position: sticky; top: 0; z-index: 2; padding: 8px 4px; background: #f9fafb; border-bottom: 1px solid var(--border); font-weight: 400; text-align: center; vertical-align: bottom; }
+.hist-flow thead th b { display: block; font-size: 0.875rem; }
+.hist-flow thead th span { display: block; font-size: 0.75rem; }
+.hist-flow thead th a { color: var(--accent); text-decoration: none; }
+.hist-flow td { height: 26px; padding: 2px 0; text-align: center; }
+.hist-h td { padding: 4px 8px; text-align: left; font-weight: 700; }
+.hist-lv0 td { background: #3730a3; color: #fff; }
+.hist-lv1 td { background: #e0e7ff; color: #1e1b4b; }
+.hist-lv2 td { background: #f5f7ff; color: #3730a3; font-weight: 400; }
+.hist-c { --sol: linear-gradient(#374151, #374151); --dsh: repeating-linear-gradient(90deg, #9ca3af 0 4px, transparent 4px 8px); }
+.hist-c.L1 { background: var(--sol) left center / 50% 1.5px no-repeat; }
+.hist-c.L0 { background: var(--dsh) left center / 50% 1.5px no-repeat; }
+.hist-c.R1 { background: var(--sol) right center / 50% 1.5px no-repeat; }
+.hist-c.R0 { background: var(--dsh) right center / 50% 1.5px no-repeat; }
+.hist-c.L1.R1 { background: var(--sol) left center / 50% 1.5px no-repeat, var(--sol) right center / 50% 1.5px no-repeat; }
+.hist-c.L1.R0 { background: var(--sol) left center / 50% 1.5px no-repeat, var(--dsh) right center / 50% 1.5px no-repeat; }
+.hist-c.L0.R1 { background: var(--dsh) left center / 50% 1.5px no-repeat, var(--sol) right center / 50% 1.5px no-repeat; }
+.hist-c.L0.R0 { background: var(--dsh) left center / 50% 1.5px no-repeat, var(--dsh) right center / 50% 1.5px no-repeat; }
+.hist-b { display: inline-block; min-width: 4.6em; padding: 0 6px; border: 1px solid #374151; border-radius: 4px; background: #fff; color: var(--ink); line-height: 20px; text-decoration: none; }
+.hist-b:hover { border-color: var(--accent); color: var(--accent); }
+.hist-prom, .hist-pend { border-style: dashed; border-color: #9ca3af; background: #f9fafb; color: #9ca3af; }
+.hist-chg { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+.hist-add { background: #dcfce7; border-color: #16a34a; color: #166534; }
+.hist-addp { border-style: dashed; background: #f0fdf4; border-color: #16a34a; color: #166534; }
+.hist-rep { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+.hist-flow.only-chg .hist-h, .hist-flow.only-chg .hist-a:not(.has-chg) { display: none; }
+.law-text a.ArticleTitle { color: inherit; text-decoration: none; }
+.law-text a.ArticleTitle:hover { color: var(--accent); }
