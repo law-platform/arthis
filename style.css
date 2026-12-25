@@ -118,6 +118,7 @@
 .home-laws .home-laws-extra a { font-weight: 400; }
 .home-laws a { color: var(--accent); font-weight: 500; text-decoration: none; }
 .home-laws a:hover { text-decoration: underline; }
+.home-laws-alias { font-size: 0.8125rem; color: #6b7280; }   /* 通称 (明治民法など) */
 /* 本文の検索: カードの下端の「資料の一覧」。各区画の一覧へのリンクを件数と縦に並べる */
 .home-lists { margin: 16px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--border); }
 .home-lists h3 { margin: 0 0 6px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
@@ -140,6 +141,7 @@
 .options .sources label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .options .sources input { accent-color: var(--accent); }
 .hint { margin: 10px 0 0; font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+ul.hint { padding-left: 1.4em; list-style: disc; }
 
 /* ── 全文検索の結果（juridic の検索結果カードと同じ作り） ── */
 .badge {
